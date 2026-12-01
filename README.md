@@ -9,18 +9,7 @@ Cada falla se registra con equipo afectado, descripción y estado. El número de
 
 ## Cómo está armado
 
-```
-   Navegador                 Ubuntu Server 24.04 (VM)
-  ┌─────────┐        ┌──────────────────────────────────────┐
-  │         │  8080  │   red_interna (bridge)               │
-  │ usuario ├───────►│  ┌───────────┐   3306   ┌─────────┐  │
-  │         │        │  │ web       ├─────────►│ db      │  │
-  └─────────┘        │  │ Flask     │          │ MariaDB │  │
-                     │  └───────────┘          └────┬────┘  │
-                     │                              │       │
-                     │                     volumen db_data  │
-                     └──────────────────────────────────────┘
-```
+![Arquitecxtura del sistema](docs/arquitectura.png)
 
 | Pieza | Qué es | Para qué sirve |
 |---|---|---|
