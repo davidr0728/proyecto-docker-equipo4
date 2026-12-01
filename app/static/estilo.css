@@ -1,0 +1,354 @@
+/* Mesa de ayuda: panel de equipo, cinta de rotuladora y LEDs de estado.
+   Sin fuentes externas: usa las del sistema para que el despliegue
+   funcione igual sin internet. */
+
+:root {
+  --chasis: #cdd3d0;
+  --panel: #eef0ee;
+  --tinta: #1f3140;
+  --tinta-suave: #4b5b67;
+  --linea: #b4bcb9;
+  --cinta: #f6d92f;
+  --rojo: #e5383b;
+  --ambar: #fb8500;
+  --verde: #2ba84a;
+
+  --fuente: Bahnschrift, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --fuente-titulo: "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", "Liberation Sans Narrow",
+    "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--chasis);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cabecera,
+.cuerpo,
+.pie {
+  width: min(1080px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem 2rem;
+  padding-block: 2.5rem 1.75rem;
+}
+
+h1,
+h2 {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
+  letter-spacing: -0.01em;
+}
+
+.cabecera p {
+  margin: 0.5rem 0 0;
+  color: var(--tinta-suave);
+  max-width: 34ch;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- LEDs ---------- */
+
+.led {
+  --c: var(--rojo);
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffffb0 0 10%, var(--c) 45%, #0000004d 100%);
+  box-shadow: inset 0 0 0 1px #0003, 0 0 0 3px #0000001a;
+}
+
+.led.rojo { --c: var(--rojo); }
+.led.ambar { --c: var(--ambar); }
+.led.verde { --c: var(--verde); }
+
+.led.on {
+  box-shadow: inset 0 0 0 1px #0003, 0 0 0 3px #0000001a, 0 0 10px 2px var(--c);
+}
+
+/* Apagado cuando no hay ninguna falla en ese estado */
+.led:not(.on) {
+  filter: saturate(0.15) brightness(1.15);
+  opacity: 0.6;
+}
+
+/* Único movimiento de la página: el LED rojo late mientras haya fallas abiertas */
+@media (prefers-reduced-motion: no-preference) {
+  .panel-leds .led.rojo.on {
+    animation: latido 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes latido {
+  50% {
+    box-shadow: inset 0 0 0 1px #0003, 0 0 0 3px #0000001a, 0 0 3px 0 var(--c);
+  }
+}
+
+.panel-leds {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  background: var(--panel);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 3px #0003, 0 1px 0 #fff8;
+}
+
+.panel-leds li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.panel-leds strong {
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Distribución ---------- */
+
+.cuerpo {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 760px) {
+  .cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Formulario ---------- */
+
+.formulario {
+  background: var(--panel);
+  padding: 1.5rem;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 #fff8, 0 2px 0 #0002;
+}
+
+form label {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.95rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-weight: 400;
+  color: var(--tinta);
+  padding: 0.6rem 0.7rem;
+  background: #fff;
+  border: 0;
+  border-bottom: 3px solid var(--tinta);
+  border-radius: 2px 2px 0 0;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+::placeholder {
+  color: #66767f;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+  background: #fffbe0;
+}
+
+button {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--tinta);
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 0 3px 0 #0b1620;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2c4558;
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0b1620;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.1rem;
+  padding: 0.6rem 0.8rem;
+  background: #fff;
+  border-left: 4px solid var(--c);
+}
+
+.aviso.mal { --c: var(--rojo); }
+.aviso.bien { --c: var(--verde); }
+
+/* ---------- Registro de fallas ---------- */
+
+.fallas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 #fff8, 0 2px 0 #0002;
+}
+
+.falla {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  gap: 0.5rem 1rem;
+  align-items: start;
+  padding: 1rem 1.15rem;
+}
+
+.falla + .falla {
+  border-top: 1px solid var(--linea);
+}
+
+/* Cinta de rotuladora, pegada a mano: cada una un poco torcida */
+.cinta {
+  justify-self: start;
+  padding: 0.3rem 0.75rem;
+  background: var(--cinta);
+  color: #16212b;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  box-shadow: 0 1px 1px #0004;
+  transform: rotate(-0.8deg);
+}
+
+.falla:nth-child(even) .cinta {
+  transform: rotate(0.6deg);
+}
+
+.detalle strong {
+  font-size: 1.08rem;
+}
+
+.detalle p {
+  margin: 0.15rem 0 0;
+  max-width: 60ch;
+  color: var(--tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+.estado {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-top: 0.25rem;
+}
+
+.vacio {
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--panel);
+  border-radius: 4px;
+  color: var(--tinta-suave);
+  max-width: 48ch;
+}
+
+@media (max-width: 560px) {
+  .falla {
+    grid-template-columns: 1fr auto;
+  }
+
+  .falla .detalle {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .falla .estado {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  padding-block: 0.5rem 2.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+.pie p {
+  margin: 0;
+  max-width: 70ch;
+}
+
+code {
+  font-family: ui-monospace, Consolas, "DejaVu Sans Mono", monospace;
+  background: #0000000f;
+  padding: 0.05rem 0.35rem;
+  border-radius: 2px;
+}
+
+.nota {
+  margin: -0.4rem 0 1.1rem;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
