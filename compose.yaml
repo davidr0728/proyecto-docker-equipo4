@@ -1,0 +1,45 @@
+services:
+  # ---------- Aplicación web ----------
+  web:
+    build: .                      # construye la imagen con el Dockerfile de esta carpeta
+    image: incidencias-web:1.0    # etiqueta (tag) de la imagen construida
+    ports:
+      - "8080:5000"               # host:contenedor -> único puerto publicado
+    environment:
+      DB_HOST: db                 # nombre del servicio de BD; el DNS interno de Compose lo resuelve
+      DB_PORT: "3306"
+      DB_NAME: ${MARIADB_DATABASE}
+      DB_USER: ${MARIADB_USER}
+      DB_PASSWORD: ${MARIADB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy   # espera a que MariaDB esté lista, no solo iniciada
+    networks:
+      - red_interna
+
+  # ---------- Base de datos ----------
+  db:
+    image: mariadb:11.4           # imagen oficial de Docker Hub
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql                                   # volumen nombrado: datos persistentes
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro    # crea la tabla la primera vez
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - red_interna
+    # SIN "ports": el 3306 NO se publica al host; solo web puede alcanzar la BD.
+
+volumes:
+  db_data:                        # declaración del volumen nombrado
+
+networks:
+  red_interna:                    # red bridge definida por Compose, compartida por ambos servicios
+    driver: bridge
