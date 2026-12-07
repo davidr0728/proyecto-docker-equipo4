@@ -67,11 +67,39 @@ Para apagarlo: `docker compose down`. **Nunca uses `down -v`** si quieres conser
 
 ## Equipo
 
-| Integrante | Usuario de GitHub |
+| Integrante | Responsabilidad |
 |---|---|
-| David Ramos | @davidr0728 |
-| Compañero 1 | @usuario |
-| Compañero 2 | @usuario |
-| Compañero 3 | @usuario |
+| David Ramos | Docker Compose y base de datos |
+| Roberto Quintero | Pruebas y documentación |
+| Osvaldo Solís | Aplicación web e imagen Docker |
+| Luis Cortéz | Infraestructura |
 
 Universidad Tecnológica de Panamá, Sistemas Operativos, diciembre de 2026.
+
+## Resultados de las pruebas
+
+### Prueba 3: Registro de incidencias
+
+Se registraron dos incidencias: TCK-001 (PC-LAB-01, sin Internet, Abierto) y TCK-002 (PC-LAB-02, fallo de teclado, Resuelto). Ambos registros se almacenaron y visualizaron correctamente.
+
+### Prueba 4: Persistencia de datos
+
+Se eliminaron y recrearon los contenedores sin borrar el volumen db_data. El identificador del contenedor web cambio de 563ef72e4f6e a fdd4f6cd8d52. Ambas incidencias conservaron sus datos y estados originales. Resultado satisfactorio.
+
+### Verificacion de seguridad
+
+El archivo .env esta excluido mediante .gitignore y no aparece en el historial de Git consultado. El puerto 3306 de MariaDB no esta publicado hacia el host.
+
+## Evidencias de las pruebas
+
+- [Prueba 1: Construcción de la imagen](docs/01_construccion_imagen.png)
+- [Prueba 2: Contenedores activos](docs/02_contenedores_activos.png)
+- [Prueba 3: Registro de incidencias](docs/03_registro_incidencias.png)
+- [Prueba 4: Eliminación de contenedores](docs/04_eliminacion_contenedores.png)
+- [Prueba 4: Recreación de contenedores](docs/05_recreacion_contenedores.png)
+- [Prueba 4: Persistencia verificada](docs/06_persistencia_verificada.png)
+- [Verificación de seguridad](docs/07_verificacion_seguridad.png)
+
+## Informe técnico
+
+[Descargar informe técnico del Equipo 4 (PDF)](docs/Informe_Tecnico_Equipo_4.pdf)
