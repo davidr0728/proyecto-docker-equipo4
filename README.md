@@ -1,4 +1,4 @@
-# Mesa de ayuda: incidencias técnicas con Docker
+# Mes de ayuda: incidencias técnicas con Docker
 
 > Proyecto final de **Sistemas Operativos**, Equipo 4, Tema 5.
 > Una pequeña mesa de ayuda para reportar fallas de equipos del laboratorio, corriendo en contenedores sobre Ubuntu Server 24.04.
